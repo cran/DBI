@@ -7,17 +7,16 @@
 dbListFields(conn, name, ...)
 }
 \arguments{
-\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object,
-as returned by \code{\link[=dbConnect]{dbConnect()}}.}
+\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object, as returned by \code{\link[=dbConnect]{dbConnect()}}.}
 
-\item{name}{The table name, passed on to \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}}. Options are:
+\item{name}{The table name, passed on to \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}}.
+Options are:
 \itemize{
-\item a character string with the unquoted DBMS table name,
-e.g. \code{"table_name"},
+\item a character string with the unquoted DBMS table name, e.g. \code{"table_name"},
 \item a call to \code{\link[=Id]{Id()}} with components to the fully qualified table name,
 e.g. \code{Id(schema = "my_schema", table = "table_name")}
-\item a call to \code{\link[=SQL]{SQL()}} with the quoted and fully qualified table name
-given verbatim, e.g. \code{SQL('"my_schema"."table_name"')}
+\item a call to \code{\link[=SQL]{SQL()}} with the quoted and fully qualified table name given verbatim,
+e.g. \code{SQL('"my_schema"."table_name"')}
 }}
 
 \item{...}{Other parameters passed on to methods.}
@@ -25,8 +24,7 @@ given verbatim, e.g. \code{SQL('"my_schema"."table_name"')}
 \value{
 \code{dbListFields()}
 returns a character vector
-that enumerates all fields
-in the table in the correct order.
+that enumerates all fields in the table in the correct order.
 This also works for temporary tables if supported by the database.
 The returned names are suitable for quoting with \code{dbQuoteIdentifier()}.
 }
@@ -39,8 +37,7 @@ Returns the field names of a remote table as a character vector.
 
 
 If the table does not exist, an error is raised.
-Invalid types for the \code{name} argument
-(e.g., \code{character} of length not equal to one,
+Invalid types for the \code{name} argument (e.g., \code{character} of length not equal to one,
 or numeric)
 lead to an error.
 An error is also raised when calling this method for a closed
@@ -55,9 +52,8 @@ or invalid connection.
 The \code{name} argument can be
 \itemize{
 \item a string
-\item the return value of \code{\link[DBI:dbQuoteIdentifier]{DBI::dbQuoteIdentifier()}}
-\item a value from the \code{table} column from the return value of
-\code{\link[DBI:dbListObjects]{DBI::dbListObjects()}} where \code{is_prefix} is \code{FALSE}
+\item the return value of \code{\link[DBI:dbQuoteIdentifier]{dbQuoteIdentifier()}}
+\item a value from the \code{table} column from the return value of \code{\link[DBI:dbListObjects]{dbListObjects()}} where \code{is_prefix} is \code{FALSE}
 }
 
 A column named \code{row_names} is treated like any other column.
@@ -77,34 +73,34 @@ dbDisconnect(con)
 \seealso{
 \code{\link[=dbColumnInfo]{dbColumnInfo()}} to get the type of the fields.
 
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbCreateTableArrow}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbUnquoteIdentifier}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbCreateTableArrow]{dbCreateTableArrow()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbUnquoteIdentifier]{dbUnquoteIdentifier()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 }
 \concept{DBIConnection generics}

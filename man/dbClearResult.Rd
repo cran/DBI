@@ -12,23 +12,20 @@ dbClearResult(res, ...)
 \item{...}{Other arguments passed on to methods.}
 }
 \value{
-\code{dbClearResult()} returns \code{TRUE}, invisibly, for result sets obtained from
-\code{dbSendQuery()},
+\code{dbClearResult()} returns \code{TRUE}, invisibly, for result sets obtained from \code{dbSendQuery()},
 \code{dbSendStatement()},
 or \code{dbSendQueryArrow()},
 }
 \description{
 Frees all resources (local and remote) associated with a result set.
-This step is mandatory for all objects obtained by calling
-\code{\link[=dbSendQuery]{dbSendQuery()}} or \code{\link[=dbSendStatement]{dbSendStatement()}}.
+This step is mandatory for all objects obtained by calling \code{\link[=dbSendQuery]{dbSendQuery()}} or \code{\link[=dbSendStatement]{dbSendStatement()}}.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbClearResult")}
 }
 \section{The data retrieval flow}{
 
 
-This section gives a complete overview over the flow
-for the execution of queries that return tabular data as data frames.
+This section gives a complete overview over the flow for the execution of queries that return tabular data as data frames.
 
 Most of this flow, except repeated calling of \code{\link[=dbBind]{dbBind()}} or \code{\link[=dbBindArrow]{dbBindArrow()}},
 is implemented by \code{\link[=dbGetQuery]{dbGetQuery()}}, which should be sufficient
@@ -37,20 +34,15 @@ or you have a parameterized query that you want to reuse.
 This flow requires an active connection established by \code{\link[=dbConnect]{dbConnect()}}.
 See also \code{vignette("dbi-advanced")} for a walkthrough.
 \enumerate{
-\item Use \code{\link[=dbSendQuery]{dbSendQuery()}} to create a result set object of class
-\linkS4class{DBIResult}.
+\item Use \code{\link[=dbSendQuery]{dbSendQuery()}} to create a result set object of class \link[=DBIResult-class]{DBIResult}.
 \item Optionally, bind query parameters with \code{\link[=dbBind]{dbBind()}} or \code{\link[=dbBindArrow]{dbBindArrow()}}.
 This is required only if the query contains placeholders
 such as \verb{?} or \verb{$1}, depending on the database backend.
-\item Optionally, use \code{\link[=dbColumnInfo]{dbColumnInfo()}} to retrieve the structure of the result set
-without retrieving actual data.
-\item Use \code{\link[=dbFetch]{dbFetch()}} to get the entire result set, a page of results,
-or the remaining rows.
-Fetching zero rows is also possible to retrieve the structure of the result set
-as a data frame.
+\item Optionally, use \code{\link[=dbColumnInfo]{dbColumnInfo()}} to retrieve the structure of the result set without retrieving actual data.
+\item Use \code{\link[=dbFetch]{dbFetch()}} to get the entire result set, a page of results, or the remaining rows.
+Fetching zero rows is also possible to retrieve the structure of the result set as a data frame.
 This step can be called multiple times.
-Only forward paging is supported, you need to cache previous pages
-if you need to navigate backwards.
+Only forward paging is supported, you need to cache previous pages if you need to navigate backwards.
 \item Use \code{\link[=dbHasCompleted]{dbHasCompleted()}} to tell when you're done.
 This method returns \code{TRUE} if no more rows are available for fetching.
 \item Repeat the last four steps as necessary.
@@ -65,24 +57,20 @@ to ensure that this step is always executed.
 \section{The command execution flow}{
 
 
-This section gives a complete overview over the flow
-for the execution of SQL statements that have side effects
-such as stored procedures, inserting or deleting data,
-or setting database or connection options.
+This section gives a complete overview over the flow for the execution of SQL statements that have side effects
+such as stored procedures, inserting or deleting data, or setting database or connection options.
 Most of this flow, except repeated calling of \code{\link[=dbBindArrow]{dbBindArrow()}},
 is implemented by \code{\link[=dbExecute]{dbExecute()}}, which should be sufficient
 for non-parameterized queries.
 This flow requires an active connection established by \code{\link[=dbConnect]{dbConnect()}}.
 See also \code{vignette("dbi-advanced")} for a walkthrough.
 \enumerate{
-\item Use \code{\link[=dbSendStatement]{dbSendStatement()}} to create a result set object of class
-\linkS4class{DBIResult}.
+\item Use \code{\link[=dbSendStatement]{dbSendStatement()}} to create a result set object of class \link[=DBIResult-class]{DBIResult}.
 For some queries you need to pass \code{immediate = TRUE}.
 \item Optionally, bind query parameters with\code{\link[=dbBind]{dbBind()}} or \code{\link[=dbBindArrow]{dbBindArrow()}}.
 This is required only if the query contains placeholders
 such as \verb{?} or \verb{$1}, depending on the database backend.
-\item Optionally, use \code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}} to retrieve the number
-of rows affected by the query.
+\item Optionally, use \code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}} to retrieve the number of rows affected by the query.
 \item Repeat the last two steps as necessary.
 \item Use \code{\link[=dbClearResult]{dbClearResult()}} to clean up the result set object.
 This step is mandatory even if no rows have been fetched
@@ -108,7 +96,7 @@ and \code{dbSendQueryArrow()},
 \code{dbClearResult()} frees all resources associated with retrieving
 the result of a query or update operation.
 The DBI backend can expect a call to \code{dbClearResult()} for each
-\code{\link[DBI:dbSendQuery]{DBI::dbSendQuery()}} or \code{\link[DBI:dbSendStatement]{DBI::dbSendStatement()}} call.
+\code{\link[DBI:dbSendQuery]{dbSendQuery()}} or \code{\link[DBI:dbSendStatement]{dbSendStatement()}} call.
 
 }
 
@@ -124,45 +112,47 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIResult generics: 
+Other DBIResult generics:
 \code{\link{DBIResult-class}},
-\code{\link{dbBind}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowCount}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbGetStatement}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowCount]{dbGetRowCount()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbGetStatement]{dbGetStatement()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 
-Other DBIResultArrow generics: 
+Other DBIResultArrow generics:
 \code{\link{DBIResultArrow-class}},
-\code{\link{dbBind}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsValid}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsValid]{dbIsValid()}}
 
-Other data retrieval generics: 
-\code{\link{dbBind}()},
-\code{\link{dbFetch}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()}
+Other data retrieval generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}
 
-Other command execution generics: 
-\code{\link{dbBind}()},
-\code{\link{dbExecute}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbSendStatement}()}
+Other command execution generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}}
 }
 \concept{DBIResult generics}
 \concept{DBIResultArrow generics}

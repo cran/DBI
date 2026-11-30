@@ -7,21 +7,19 @@
 dbCreateTableArrow(conn, name, value, ..., temporary = FALSE)
 }
 \arguments{
-\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object,
-as returned by \code{\link[=dbConnect]{dbConnect()}}.}
+\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object, as returned by \code{\link[=dbConnect]{dbConnect()}}.}
 
-\item{name}{The table name, passed on to \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}}. Options are:
+\item{name}{The table name, passed on to \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}}.
+Options are:
 \itemize{
-\item a character string with the unquoted DBMS table name,
-e.g. \code{"table_name"},
+\item a character string with the unquoted DBMS table name, e.g. \code{"table_name"},
 \item a call to \code{\link[=Id]{Id()}} with components to the fully qualified table name,
 e.g. \code{Id(schema = "my_schema", table = "table_name")}
-\item a call to \code{\link[=SQL]{SQL()}} with the quoted and fully qualified table name
-given verbatim, e.g. \code{SQL('"my_schema"."table_name"')}
+\item a call to \code{\link[=SQL]{SQL()}} with the quoted and fully qualified table name given verbatim,
+e.g. \code{SQL('"my_schema"."table_name"')}
 }}
 
-\item{value}{An object for which a schema can be determined via
-\code{\link[nanoarrow:as_nanoarrow_schema]{nanoarrow::infer_nanoarrow_schema()}}.}
+\item{value}{An object for which a schema can be determined via \code{\link[nanoarrow:infer_nanoarrow_schema]{nanoarrow::infer_nanoarrow_schema()}}.}
 
 \item{...}{Other parameters passed on to methods.}
 
@@ -33,13 +31,10 @@ given verbatim, e.g. \code{SQL('"my_schema"."table_name"')}
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
-The default \code{dbCreateTableArrow()} method determines the R data types
-of the Arrow schema associated with the Arrow object,
+The default \code{dbCreateTableArrow()} method determines the R data types of the Arrow schema associated with the Arrow object,
 and calls \code{\link[=dbCreateTable]{dbCreateTable()}}.
-Backends that implement \code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}} should typically
-also implement this generic.
-Use \code{\link[=dbCreateTable]{dbCreateTable()}} to create a table from the column types
-as defined in a data frame.
+Backends that implement \code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}} should typically also implement this generic.
+Use \code{\link[=dbCreateTable]{dbCreateTable()}} to create a table from the column types as defined in a data frame.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbCreateTableArrow")}
 }
@@ -51,10 +46,9 @@ If the table exists, an error is raised; the remote table remains unchanged.
 An error is raised when calling this method for a closed
 or invalid connection.
 An error is also raised
-if \code{name} cannot be processed with \code{\link[DBI:dbQuoteIdentifier]{DBI::dbQuoteIdentifier()}} or
+if \code{name} cannot be processed with \code{\link[DBI:dbQuoteIdentifier]{dbQuoteIdentifier()}} or
 if this results in a non-scalar.
-Invalid values for the \code{temporary} argument
-(non-scalars,
+Invalid values for the \code{temporary} argument (non-scalars,
 unsupported data types,
 \code{NA},
 incompatible values,
@@ -86,7 +80,7 @@ to support databases that allow non-syntactic names for their objects:
 \itemize{
 \item If an unquoted table name as string: \code{dbCreateTableArrow()} will do the quoting,
 perhaps by calling \code{dbQuoteIdentifier(conn, x = name)}
-\item If the result of a call to \code{\link[DBI:dbQuoteIdentifier]{DBI::dbQuoteIdentifier()}}: no more quoting is done
+\item If the result of a call to \code{\link[DBI:dbQuoteIdentifier]{dbQuoteIdentifier()}}: no more quoting is done
 }
 
 The \code{value} argument can be:
@@ -98,8 +92,7 @@ The \code{value} argument can be:
 \item a nanoarrow schema
 }
 
-If the \code{temporary} argument is \code{TRUE}, the table is not available in a
-second connection and is gone after reconnecting.
+If the \code{temporary} argument is \code{TRUE}, the table is not available in a second connection and is gone after reconnecting.
 Not all backends support this argument.
 A regular, non-temporary table is visible in a second connection,
 in a pre-existing connection,
@@ -121,34 +114,34 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListFields}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbUnquoteIdentifier}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListFields]{dbListFields()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbUnquoteIdentifier]{dbUnquoteIdentifier()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 }
 \concept{DBIConnection generics}

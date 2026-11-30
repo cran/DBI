@@ -13,10 +13,10 @@ dbHasCompleted(res, ...)
 }
 \value{
 \code{dbHasCompleted()} returns a logical scalar.
-For a query initiated by \code{\link[DBI:dbSendQuery]{DBI::dbSendQuery()}} with non-empty result set,
+For a query initiated by \code{\link[DBI:dbSendQuery]{dbSendQuery()}} with non-empty result set,
 \code{dbHasCompleted()} returns \code{FALSE} initially
-and \code{TRUE} after calling \code{\link[DBI:dbFetch]{DBI::dbFetch()}} without limit.
-For a query initiated by \code{\link[DBI:dbSendStatement]{DBI::dbSendStatement()}},
+and \code{TRUE} after calling \code{\link[DBI:dbFetch]{dbFetch()}} without limit.
+For a query initiated by \code{\link[DBI:dbSendStatement]{dbSendStatement()}},
 \code{dbHasCompleted()} always returns \code{TRUE}.
 }
 \description{
@@ -29,8 +29,7 @@ A data manipulation statement is always completed.
 \section{The data retrieval flow}{
 
 
-This section gives a complete overview over the flow
-for the execution of queries that return tabular data as data frames.
+This section gives a complete overview over the flow for the execution of queries that return tabular data as data frames.
 
 Most of this flow, except repeated calling of \code{\link[=dbBind]{dbBind()}} or \code{\link[=dbBindArrow]{dbBindArrow()}},
 is implemented by \code{\link[=dbGetQuery]{dbGetQuery()}}, which should be sufficient
@@ -39,20 +38,15 @@ or you have a parameterized query that you want to reuse.
 This flow requires an active connection established by \code{\link[=dbConnect]{dbConnect()}}.
 See also \code{vignette("dbi-advanced")} for a walkthrough.
 \enumerate{
-\item Use \code{\link[=dbSendQuery]{dbSendQuery()}} to create a result set object of class
-\linkS4class{DBIResult}.
+\item Use \code{\link[=dbSendQuery]{dbSendQuery()}} to create a result set object of class \link[=DBIResult-class]{DBIResult}.
 \item Optionally, bind query parameters with \code{\link[=dbBind]{dbBind()}} or \code{\link[=dbBindArrow]{dbBindArrow()}}.
 This is required only if the query contains placeholders
 such as \verb{?} or \verb{$1}, depending on the database backend.
-\item Optionally, use \code{\link[=dbColumnInfo]{dbColumnInfo()}} to retrieve the structure of the result set
-without retrieving actual data.
-\item Use \code{\link[=dbFetch]{dbFetch()}} to get the entire result set, a page of results,
-or the remaining rows.
-Fetching zero rows is also possible to retrieve the structure of the result set
-as a data frame.
+\item Optionally, use \code{\link[=dbColumnInfo]{dbColumnInfo()}} to retrieve the structure of the result set without retrieving actual data.
+\item Use \code{\link[=dbFetch]{dbFetch()}} to get the entire result set, a page of results, or the remaining rows.
+Fetching zero rows is also possible to retrieve the structure of the result set as a data frame.
 This step can be called multiple times.
-Only forward paging is supported, you need to cache previous pages
-if you need to navigate backwards.
+Only forward paging is supported, you need to cache previous pages if you need to navigate backwards.
 \item Use \code{\link[=dbHasCompleted]{dbHasCompleted()}} to tell when you're done.
 This method returns \code{TRUE} if no more rows are available for fetching.
 \item Repeat the last four steps as necessary.
@@ -67,8 +61,7 @@ to ensure that this step is always executed.
 \section{Failure modes}{
 
 
-Attempting to query completion status for a result set cleared with
-\code{\link[DBI:dbClearResult]{DBI::dbClearResult()}} gives an error.
+Attempting to query completion status for a result set cleared with \code{\link[DBI:dbClearResult]{dbClearResult()}} gives an error.
 
 }
 
@@ -84,8 +77,7 @@ but the result value is \code{TRUE} after trying to fetch only one row.
 
 Similarly, for a query with a result set of length n,
 the return value is unspecified after fetching n rows,
-but the result value is \code{TRUE} after trying to fetch only one more
-row.
+but the result value is \code{TRUE} after trying to fetch only one more row.
 
 }
 
@@ -107,39 +99,41 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIResult generics: 
+Other DBIResult generics:
 \code{\link{DBIResult-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowCount}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbGetStatement}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowCount]{dbGetRowCount()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbGetStatement]{dbGetStatement()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 
-Other DBIResultArrow generics: 
+Other DBIResultArrow generics:
 \code{\link{DBIResultArrow-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbIsValid}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbIsValid]{dbIsValid()}}
 
-Other data retrieval generics: 
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetch}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()}
+Other data retrieval generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}
 }
 \concept{DBIResult generics}
 \concept{DBIResultArrow generics}

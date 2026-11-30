@@ -7,17 +7,15 @@
 dbGetQueryArrow(conn, statement, ...)
 }
 \arguments{
-\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object,
-as returned by \code{\link[=dbConnect]{dbConnect()}}.}
+\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object, as returned by \code{\link[=dbConnect]{dbConnect()}}.}
 
 \item{statement}{a character string containing SQL.}
 
 \item{...}{Other parameters passed on to methods.}
 }
 \value{
-\code{dbGetQueryArrow()} always returns an object coercible to a \link{data.frame}, with
-as many rows as records were fetched and as many
-columns as fields in the result set,
+\code{dbGetQueryArrow()} always returns an object coercible to a \link{data.frame},
+with as many rows as records were fetched and as many columns as fields in the result set,
 even if the result is a single value
 or has one
 or zero rows.
@@ -26,13 +24,11 @@ or zero rows.
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
 Returns the result of a query as an Arrow object.
-\code{dbGetQueryArrow()} comes with a default implementation
-(which should work with most backends) that calls
-\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}, then \code{\link[=dbFetchArrow]{dbFetchArrow()}}, ensuring that
-the result is always freed by \code{\link[=dbClearResult]{dbClearResult()}}.
+\code{dbGetQueryArrow()} comes with a default implementation (which should work with most backends)
+that calls \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}, then \code{\link[=dbFetchArrow]{dbFetchArrow()}},
+ensuring that the result is always freed by \code{\link[=dbClearResult]{dbClearResult()}}.
 For passing query parameters,
-see \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}, in particular
-the "The data retrieval flow for Arrow streams" section.
+see \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}, in particular the "The data retrieval flow for Arrow streams" section.
 For retrieving results as a data frame, see \code{\link[=dbGetQuery]{dbGetQuery()}}.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbGetQueryArrow")}
@@ -40,20 +36,16 @@ For retrieving results as a data frame, see \code{\link[=dbGetQuery]{dbGetQuery(
 \details{
 This method is for \code{SELECT} queries only
 (incl. other SQL statements that return a \code{SELECT}-alike result,
-e.g., execution of a stored procedure or data manipulation queries
-like \verb{INSERT INTO ... RETURNING ...}).
+e.g., execution of a stored procedure or data manipulation queries like \verb{INSERT INTO ... RETURNING ...}).
 To execute a stored procedure that does not return a result set,
 use \code{\link[=dbExecute]{dbExecute()}}.
 
-Some backends may
-support data manipulation statements through this method.
-However, callers are strongly advised to use
-\code{\link[=dbExecute]{dbExecute()}} for data manipulation statements.
+Some backends may support data manipulation statements through this method.
+However, callers are strongly advised to use \code{\link[=dbExecute]{dbExecute()}} for data manipulation statements.
 }
 \section{Implementation notes}{
 
-Subclasses should override this method only if they provide some sort of
-performance optimization.
+Subclasses should override this method only if they provide some sort of performance optimization.
 }
 
 \section{Failure modes}{
@@ -63,11 +55,6 @@ An error is raised when issuing a query over a closed
 or invalid connection,
 if the syntax of the query is invalid,
 or if the query is not a non-\code{NA} string.
-The object returned by \code{dbGetQueryArrow()} can also be passed to
-\code{\link[nanoarrow:as_nanoarrow_array_stream]{nanoarrow::as_nanoarrow_array_stream()}} to create a nanoarrow
-array stream object that can be used to read the result set
-in batches.
-The chunk size is implementation-specific.
 
 }
 
@@ -85,7 +72,22 @@ but are part of the DBI specification:
 They must be provided as named arguments.
 See the "Specification" and "Value" sections for details on their usage.
 
-The \code{param} argument allows passing query parameters, see \code{\link[DBI:dbBind]{DBI::dbBind()}} for details.
+The \code{param} argument allows passing query parameters, see \code{\link[DBI:dbBind]{dbBind()}} for details.
+
+}
+
+\section{Specification}{
+
+
+The object returned by \code{dbGetQueryArrow()} can also be passed to \code{\link[nanoarrow:as_nanoarrow_array_stream]{nanoarrow::as_nanoarrow_array_stream()}}
+to create a nanoarrow array stream object that can be used to read the result set in batches.
+The chunk size is implementation-specific.
+The schema of the result is available before any batch is consumed:
+\code{\link[nanoarrow:infer_nanoarrow_schema]{nanoarrow::infer_nanoarrow_schema()}} applied to the object returned by \code{dbGetQueryArrow()}
+gives a struct schema with one child per column, named like the columns.
+Inspecting the schema does not consume the stream.
+The schema is complete even if the result has zero rows:
+it has as many children as the result has columns, named like the columns.
 
 }
 
@@ -97,11 +99,9 @@ The \code{immediate} argument supports distinguishing between "direct"
 and "prepared" APIs offered by many database drivers.
 Passing \code{immediate = TRUE} leads to immediate execution of the
 query or statement, via the "direct" API (if supported by the driver).
-The default \code{NULL} means that the backend should choose whatever API
-makes the most sense for the database, and (if relevant) tries the
-other API if the first attempt fails. A successful second attempt
-should result in a message that suggests passing the correct
-\code{immediate} argument.
+The default \code{NULL} means that the backend should choose whatever API makes the most sense for the database,
+and (if relevant) tries the other API if the first attempt fails.
+A successful second attempt should result in a message that suggests passing the correct \code{immediate} argument.
 Examples for possible behaviors:
 \enumerate{
 \item DBI backend defaults to \code{immediate = TRUE} internally
@@ -125,7 +125,7 @@ the backend tries \code{immediate = TRUE} (and gives a message)
 }
 \item A query with parameters is passed:
 \enumerate{
-\item \code{params} not given: waiting for parameters via \code{\link[DBI:dbBind]{DBI::dbBind()}}
+\item \code{params} not given: waiting for parameters via \code{\link[DBI:dbBind]{dbBind()}}
 \item \code{params} given: query is executed
 }
 }
@@ -147,46 +147,47 @@ dbDisconnect(con)
 \seealso{
 For updates: \code{\link[=dbSendStatement]{dbSendStatement()}} and \code{\link[=dbExecute]{dbExecute()}}.
 
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbCreateTableArrow}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListFields}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbUnquoteIdentifier}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbCreateTableArrow]{dbCreateTableArrow()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListFields]{dbListFields()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbUnquoteIdentifier]{dbUnquoteIdentifier()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 
-Other data retrieval generics: 
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetch}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()}
+Other data retrieval generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}
 }
 \concept{DBIConnection generics}
 \concept{data retrieval generics}

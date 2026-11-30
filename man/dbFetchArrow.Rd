@@ -7,15 +7,13 @@
 dbFetchArrow(res, ...)
 }
 \arguments{
-\item{res}{An object inheriting from \link[=DBIResultArrow-class]{DBI::DBIResultArrow},
-created by \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}.}
+\item{res}{An object inheriting from \link[=DBIResultArrow-class]{DBI::DBIResultArrow}, created by \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}.}
 
 \item{...}{Other arguments passed on to methods.}
 }
 \value{
-\code{dbFetchArrow()} always returns an object coercible to a \link{data.frame} with
-as many rows as records were fetched and as many
-columns as fields in the result set,
+\code{dbFetchArrow()} always returns an object coercible to a \link{data.frame} with as many rows as records were fetched
+and as many columns as fields in the result set,
 even if the result is a single value
 or has one
 or zero rows.
@@ -31,22 +29,21 @@ Use \code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}} to fetch results in ch
 \section{The data retrieval flow for Arrow streams}{
 
 
-This section gives a complete overview over the flow
-for the execution of queries that return tabular data as an Arrow stream.
+This section gives a complete overview over the flow for the execution of queries that return tabular data as an Arrow stream.
 
 Most of this flow, except repeated calling of \code{\link[=dbBindArrow]{dbBindArrow()}} or \code{\link[=dbBind]{dbBind()}},
-is implemented by \code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
-which should be sufficient
+is implemented by \code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}}, which should be sufficient
 unless you have a parameterized query that you want to reuse.
 This flow requires an active connection established by \code{\link[=dbConnect]{dbConnect()}}.
 See also \code{vignette("dbi-advanced")} for a walkthrough.
 \enumerate{
-\item Use \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}} to create a result set object of class
-\linkS4class{DBIResultArrow}.
+\item Use \code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}} to create a result set object of class \link[=DBIResultArrow-class]{DBIResultArrow}.
 \item Optionally, bind query parameters with \code{\link[=dbBindArrow]{dbBindArrow()}} or \code{\link[=dbBind]{dbBind()}}.
 This is required only if the query contains placeholders
 such as \verb{?} or \verb{$1}, depending on the database backend.
-\item Use \code{\link[=dbFetchArrow]{dbFetchArrow()}} to get a data stream.
+\item Use \code{\link[=dbFetchArrow]{dbFetchArrow()}} to get a data stream,
+or \code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}} to get the next chunk.
+Optionally, release a chunk early with \code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}}.
 \item Repeat the last two steps as necessary.
 \item Use \code{\link[=dbClearResult]{dbClearResult()}} to clean up the result set object.
 This step is mandatory even if no rows have been fetched
@@ -68,11 +65,13 @@ An attempt to fetch from a closed result set raises an error.
 
 Fetching multi-row queries with one
 or more columns by default returns the entire result.
-The object returned by \code{dbFetchArrow()} can also be passed to
-\code{\link[nanoarrow:as_nanoarrow_array_stream]{nanoarrow::as_nanoarrow_array_stream()}} to create a nanoarrow
-array stream object that can be used to read the result set
-in batches.
+The object returned by \code{dbFetchArrow()} can also be passed to \code{\link[nanoarrow:as_nanoarrow_array_stream]{nanoarrow::as_nanoarrow_array_stream()}}
+to create a nanoarrow array stream object that can be used to read the result set in batches.
 The chunk size is implementation-specific.
+The schema of the result is available before any batch is consumed:
+\code{\link[nanoarrow:infer_nanoarrow_schema]{nanoarrow::infer_nanoarrow_schema()}} applied to the object returned by \code{dbFetchArrow()}
+gives a struct schema with one child per column, named like the columns.
+Inspecting the schema does not consume the stream.
 
 }
 
@@ -91,27 +90,28 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Close the result set with \code{\link[=dbClearResult]{dbClearResult()}} as soon as you
-finish retrieving the records you want.
+Close the result set with \code{\link[=dbClearResult]{dbClearResult()}} as soon as you finish retrieving the records you want.
 
-Other DBIResultArrow generics: 
+Other DBIResultArrow generics:
 \code{\link{DBIResultArrow-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsValid}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsValid]{dbIsValid()}}
 
-Other data retrieval generics: 
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetch}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()}
+Other data retrieval generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}}
 }
 \concept{DBIResultArrow generics}
 \concept{data retrieval generics}

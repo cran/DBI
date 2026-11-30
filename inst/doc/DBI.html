@@ -537,7 +537,7 @@ takes care of the quoting.</p>
 <span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="fu">filter</span>(release_year <span class="sc">==</span> <span class="dv">2006</span> <span class="sc">&amp;</span> rating <span class="sc">==</span> <span class="st">&quot;G&quot;</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="fu">select</span>(film_id, title, description)</span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="fu">head</span>(lazy_df, <span class="dv">3</span>)</span></code></pre></div>
-<pre><code>## # Source:   SQL [?? x 3]
+<pre><code>## # A query:  ?? x 3
 ## # Database: mysql  [guest@relational.fel.cvut.cz:3306/sakila]
 ##   film_id title            description                                          
 ##     &lt;int&gt; &lt;chr&gt;            &lt;chr&gt;                                                

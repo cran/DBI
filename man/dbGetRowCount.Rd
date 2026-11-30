@@ -14,9 +14,9 @@ dbGetRowCount(res, ...)
 \value{
 \code{dbGetRowCount()} returns a scalar number (integer or numeric),
 the number of rows fetched so far.
-After calling \code{\link[DBI:dbSendQuery]{DBI::dbSendQuery()}},
+After calling \code{\link[DBI:dbSendQuery]{dbSendQuery()}},
 the row count is initially zero.
-After a call to \code{\link[DBI:dbFetch]{DBI::dbFetch()}} without limit,
+After a call to \code{\link[DBI:dbFetch]{dbFetch()}} without limit,
 the row count matches the total number of rows returned.
 Fetching a limited number of rows
 increases the number of rows by the number of rows returned,
@@ -24,22 +24,19 @@ even if fetching past the end of the result set.
 For queries with an empty result set,
 zero is returned
 even after fetching.
-For data manipulation statements issued with
-\code{\link[DBI:dbSendStatement]{DBI::dbSendStatement()}},
+For data manipulation statements issued with \code{\link[DBI:dbSendStatement]{dbSendStatement()}},
 zero is returned before
 and after calling \code{dbFetch()}.
 }
 \description{
-Returns the total number of rows actually fetched with calls to \code{\link[=dbFetch]{dbFetch()}}
-for this result set.
+Returns the total number of rows actually fetched with calls to \code{\link[=dbFetch]{dbFetch()}} for this result set.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbGetRowCount")}
 }
 \section{Failure modes}{
 
 
-Attempting to get the row count for a result set cleared with
-\code{\link[DBI:dbClearResult]{DBI::dbClearResult()}} gives an error.
+Attempting to get the row count for a result set cleared with \code{\link[DBI:dbClearResult]{dbClearResult()}} gives an error.
 
 }
 
@@ -62,19 +59,19 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIResult generics: 
+Other DBIResult generics:
 \code{\link{DBIResult-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbGetStatement}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbGetStatement]{dbGetStatement()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 }
 \concept{DBIResult generics}

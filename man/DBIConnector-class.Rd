@@ -5,19 +5,16 @@
 \alias{DBIConnector-class}
 \title{DBIConnector class}
 \description{
-Wraps objects of the \linkS4class{DBIDriver} class to include connection options.
-The purpose of this class is to store both the driver
-and the connection options.
-A database connection can be established
-with a call to \code{\link[=dbConnect]{dbConnect()}}, passing only that object
-without additional arguments.
+Wraps objects of the \link[=DBIDriver-class]{DBIDriver} class to include connection options.
+The purpose of this class is to store both the driver and the connection options.
+A database connection can be established with a call to \code{\link[=dbConnect]{dbConnect()}},
+passing only that object without additional arguments.
 }
 \details{
 To prevent leakage of passwords and other credentials,
 this class supports delayed evaluation.
 All arguments can optionally be a function (callable without arguments).
-In such a case, the function is evaluated transparently when connecting in
-\code{\link[=dbGetConnectArgs]{dbGetConnectArgs()}}.
+In such a case, the function is evaluated transparently when connecting in \code{\link[=dbGetConnectArgs]{dbGetConnectArgs()}}.
 }
 \examples{
 \dontshow{if (requireNamespace("RSQLite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -38,18 +35,18 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBI classes: 
+Other DBI classes:
 \code{\link{DBIConnection-class}},
 \code{\link{DBIDriver-class}},
 \code{\link{DBIObject-class}},
 \code{\link{DBIResult-class}},
 \code{\link{DBIResultArrow-class}}
 
-Other DBIConnector generics: 
-\code{\link{dbConnect}()},
-\code{\link{dbDataType}()},
-\code{\link{dbGetConnectArgs}()},
-\code{\link{dbIsReadOnly}()}
+Other DBIConnector generics:
+\code{\link[=dbConnect]{dbConnect()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbGetConnectArgs]{dbGetConnectArgs()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}}
 }
 \concept{DBI classes}
 \concept{DBIConnector generics}

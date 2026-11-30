@@ -13,20 +13,18 @@ dbGetStatement(res, ...)
 }
 \value{
 \code{dbGetStatement()} returns a string, the query used in
-either \code{\link[DBI:dbSendQuery]{DBI::dbSendQuery()}} or
-\code{\link[DBI:dbSendStatement]{DBI::dbSendStatement()}}.
+either \code{\link[DBI:dbSendQuery]{dbSendQuery()}} or
+\code{\link[DBI:dbSendStatement]{dbSendStatement()}}.
 }
 \description{
-Returns the statement that was passed to \code{\link[=dbSendQuery]{dbSendQuery()}}
-or \code{\link[=dbSendStatement]{dbSendStatement()}}.
+Returns the statement that was passed to \code{\link[=dbSendQuery]{dbSendQuery()}} or \code{\link[=dbSendStatement]{dbSendStatement()}}.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbGetStatement")}
 }
 \section{Failure modes}{
 
 
-Attempting to query the statement for a result set cleared with
-\code{\link[DBI:dbClearResult]{DBI::dbClearResult()}} gives an error.
+Attempting to query the statement for a result set cleared with \code{\link[DBI:dbClearResult]{dbClearResult()}} gives an error.
 
 }
 
@@ -43,19 +41,19 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIResult generics: 
+Other DBIResult generics:
 \code{\link{DBIResult-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowCount}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowCount]{dbGetRowCount()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 }
 \concept{DBIResult generics}

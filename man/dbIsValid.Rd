@@ -7,9 +7,8 @@
 dbIsValid(dbObj, ...)
 }
 \arguments{
-\item{dbObj}{An object inheriting from \linkS4class{DBIObject},
-i.e. \linkS4class{DBIDriver}, \linkS4class{DBIConnection},
-or a \linkS4class{DBIResult}}
+\item{dbObj}{An object inheriting from \link[=DBIObject-class]{DBIObject},
+i.e. \link[=DBIDriver-class]{DBIDriver}, \link[=DBIConnection-class]{DBIConnection}, or a \link[=DBIResult-class]{DBIResult}}
 
 \item{...}{Other arguments to methods.}
 }
@@ -17,23 +16,22 @@ or a \linkS4class{DBIResult}}
 \code{dbIsValid()} returns a logical scalar,
 \code{TRUE} if the object specified by \code{dbObj} is valid,
 \code{FALSE} otherwise.
-A \link[DBI:DBIConnection-class]{DBI::DBIConnection} object is initially valid,
-and becomes invalid after disconnecting with \code{\link[DBI:dbDisconnect]{DBI::dbDisconnect()}}.
-For an invalid connection object (e.g., for some drivers if the object
-is saved to a file and then restored), the method also returns \code{FALSE}.
-A \link[DBI:DBIResult-class]{DBI::DBIResult} object is valid after a call to \code{\link[DBI:dbSendQuery]{DBI::dbSendQuery()}},
+A \link[DBI:DBIConnection-class]{DBIConnection} object is initially valid,
+and becomes invalid after disconnecting with \code{\link[DBI:dbDisconnect]{dbDisconnect()}}.
+For an invalid connection object (e.g., for some drivers if the object is saved to a file and then restored),
+the method also returns \code{FALSE}.
+A \link[DBI:DBIResult-class]{DBIResult} object is valid after a call to \code{\link[DBI:dbSendQuery]{dbSendQuery()}},
 and stays valid even after all rows have been fetched;
-only clearing it with \code{\link[DBI:dbClearResult]{DBI::dbClearResult()}} invalidates it.
-A \link[DBI:DBIResult-class]{DBI::DBIResult} object is also valid after a call to \code{\link[DBI:dbSendStatement]{DBI::dbSendStatement()}},
+only clearing it with \code{\link[DBI:dbClearResult]{dbClearResult()}} invalidates it.
+A \link[DBI:DBIResult-class]{DBIResult} object is also valid after a call to \code{\link[DBI:dbSendStatement]{dbSendStatement()}},
 and stays valid after querying the number of rows affected;
-only clearing it with \code{\link[DBI:dbClearResult]{DBI::dbClearResult()}} invalidates it.
-If the connection to the database system is dropped (e.g., due to
-connectivity problems, server failure, etc.), \code{dbIsValid()} should return
-\code{FALSE}. This is not tested automatically.
+only clearing it with \code{\link[DBI:dbClearResult]{dbClearResult()}} invalidates it.
+If the connection to the database system is dropped (e.g., due to connectivity problems, server failure, etc.),
+\code{dbIsValid()} should return \code{FALSE}.
+This is not tested automatically.
 }
 \description{
-This generic tests whether a database object is still valid (i.e. it hasn't
-been disconnected or cleared).
+This generic tests whether a database object is still valid (i.e. it hasn't been disconnected or cleared).
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbIsValid")}
 }
@@ -55,68 +53,69 @@ dbIsValid(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIDriver generics: 
+Other DBIDriver generics:
 \code{\link{DBIDriver-class}},
-\code{\link{dbCanConnect}()},
-\code{\link{dbConnect}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDriver}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbListConnections}()}
+\code{\link[=dbCanConnect]{dbCanConnect()}},
+\code{\link[=dbConnect]{dbConnect()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDriver]{dbDriver()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbListConnections]{dbListConnections()}}
 
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbCreateTableArrow}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbListFields}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbUnquoteIdentifier}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbCreateTableArrow]{dbCreateTableArrow()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbListFields]{dbListFields()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbUnquoteIdentifier]{dbUnquoteIdentifier()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 
-Other DBIResult generics: 
+Other DBIResult generics:
 \code{\link{DBIResult-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowCount}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbGetStatement}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowCount]{dbGetRowCount()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbGetStatement]{dbGetStatement()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 
-Other DBIResultArrow generics: 
+Other DBIResultArrow generics:
 \code{\link{DBIResultArrow-class}},
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbFetchArrow}()},
-\code{\link{dbFetchArrowChunk}()},
-\code{\link{dbHasCompleted}()}
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearArrowChunk]{dbClearArrowChunk()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbFetchArrow]{dbFetchArrow()}},
+\code{\link[=dbFetchArrowChunk]{dbFetchArrowChunk()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}}
 }
 \concept{DBIConnection generics}
 \concept{DBIDriver generics}

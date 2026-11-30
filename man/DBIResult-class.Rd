@@ -5,43 +5,40 @@
 \alias{DBIResult-class}
 \title{DBIResult class}
 \description{
-This virtual class describes the result and state of execution of
-a DBMS statement (any statement, query or non-query).  The result set
-keeps track of whether the statement produces output how many rows were
-affected by the operation, how many rows have been fetched (if statement is
-a query), whether there are more rows to fetch, etc.
+This virtual class describes the result and state of execution of a DBMS statement (any statement, query or non-query).
+The result set keeps track of whether the statement produces output
+how many rows were affected by the operation,
+how many rows have been fetched (if statement is a query), whether there are more rows to fetch, etc.
 }
 \section{Implementation notes}{
 
-Individual drivers are free to allow single or multiple
-active results per connection.
+Individual drivers are free to allow single or multiple active results per connection.
 
-The default show method displays a summary of the query using other
-DBI generics.
+The default show method displays a summary of the query using other DBI generics.
 }
 
 \seealso{
-Other DBI classes: 
+Other DBI classes:
 \code{\link{DBIConnection-class}},
 \code{\link{DBIConnector-class}},
 \code{\link{DBIDriver-class}},
 \code{\link{DBIObject-class}},
 \code{\link{DBIResultArrow-class}}
 
-Other DBIResult generics: 
-\code{\link{dbBind}()},
-\code{\link{dbClearResult}()},
-\code{\link{dbColumnInfo}()},
-\code{\link{dbFetch}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetRowCount}()},
-\code{\link{dbGetRowsAffected}()},
-\code{\link{dbGetStatement}()},
-\code{\link{dbHasCompleted}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbQuoteLiteral}()},
-\code{\link{dbQuoteString}()}
+Other DBIResult generics:
+\code{\link[=dbBind]{dbBind()}},
+\code{\link[=dbClearResult]{dbClearResult()}},
+\code{\link[=dbColumnInfo]{dbColumnInfo()}},
+\code{\link[=dbFetch]{dbFetch()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetRowCount]{dbGetRowCount()}},
+\code{\link[=dbGetRowsAffected]{dbGetRowsAffected()}},
+\code{\link[=dbGetStatement]{dbGetStatement()}},
+\code{\link[=dbHasCompleted]{dbHasCompleted()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbQuoteLiteral]{dbQuoteLiteral()}},
+\code{\link[=dbQuoteString]{dbQuoteString()}}
 }
 \concept{DBI classes}
 \concept{DBIResult generics}

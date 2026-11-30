@@ -18,17 +18,14 @@ or \link[=DBIConnection-class]{DBI::DBIConnection}}
 \code{dbDataType()} returns the SQL type that corresponds to the \code{obj} argument
 as a non-empty
 character string.
-For data frames, a character vector with one element per column
-is returned.
+For data frames, a character vector with one element per column is returned.
 }
 \description{
-Returns an SQL string that describes the SQL data type to be used for an
-object.
-The default implementation of this generic determines the SQL type of an
-R object according to the SQL 92 specification, which may serve as a starting
-point for driver implementations. DBI also provides an implementation
-for data.frame which will return a character vector giving the type for each
-column in the dataframe.
+Returns an SQL string that describes the SQL data type to be used for an object.
+The default implementation of this generic determines the SQL type of an R object according to the SQL 92 specification,
+which may serve as a starting point for driver implementations.
+DBI also provides an implementation for data.frame
+which will return a character vector giving the type for each column in the dataframe.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbDataType")}
 }
@@ -36,14 +33,12 @@ column in the dataframe.
 The data types supported by databases are different than the data types in R,
 but the mapping between the primitive types is straightforward:
 \itemize{
-\item Any of the many fixed and varying length character types are mapped to
-character vectors
-\item Fixed-precision (non-IEEE) numbers are mapped into either numeric or
-integer vectors.
+\item Any of the many fixed and varying length character types are mapped to character vectors
+\item Fixed-precision (non-IEEE) numbers are mapped into either numeric or integer vectors.
 }
 
-Notice that many DBMS do not follow IEEE arithmetic, so there are potential
-problems with under/overflows and loss of precision.
+Notice that many DBMS do not follow IEEE arithmetic,
+so there are potential problems with under/overflows and loss of precision.
 }
 \section{Failure modes}{
 
@@ -56,7 +51,7 @@ An error is raised for invalid values for the \code{obj} argument such as a
 \section{Specification}{
 
 
-The backend can override the \code{\link[DBI:dbDataType]{DBI::dbDataType()}} generic
+The backend can override the \code{\link[DBI:dbDataType]{dbDataType()}} generic
 for its driver class.
 
 This generic expects an arbitrary object as second argument.
@@ -74,10 +69,9 @@ and \link{difftime}.
 If the database supports blobs,
 this method also must accept lists of \link{raw} vectors,
 and \link[blob:blob]{blob::blob} objects.
-As-is objects (i.e., wrapped by \code{\link[=I]{I()}}) must be
-supported and return the same results as their unwrapped counterparts.
-The SQL data type for \link{factor} and
-\link{ordered} is the same as for character.
+As-is objects (i.e., wrapped by \code{\link[=I]{I()}}) must be supported and return the same results as their unwrapped counterparts.
+The SQL data type for \link[base:factor]{factor} and
+\link[base:ordered]{ordered} is the same as for character.
 The behavior for other object types is not specified.
 
 
@@ -121,51 +115,51 @@ dbDisconnect(con)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-Other DBIDriver generics: 
+Other DBIDriver generics:
 \code{\link{DBIDriver-class}},
-\code{\link{dbCanConnect}()},
-\code{\link{dbConnect}()},
-\code{\link{dbDriver}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListConnections}()}
+\code{\link[=dbCanConnect]{dbCanConnect()}},
+\code{\link[=dbConnect]{dbConnect()}},
+\code{\link[=dbDriver]{dbDriver()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListConnections]{dbListConnections()}}
 
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbCreateTableArrow}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListFields}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbUnquoteIdentifier}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbCreateTableArrow]{dbCreateTableArrow()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListFields]{dbListFields()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbUnquoteIdentifier]{dbUnquoteIdentifier()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 
-Other DBIConnector generics: 
+Other DBIConnector generics:
 \code{\link{DBIConnector-class}},
-\code{\link{dbConnect}()},
-\code{\link{dbGetConnectArgs}()},
-\code{\link{dbIsReadOnly}()}
+\code{\link[=dbConnect]{dbConnect()}},
+\code{\link[=dbGetConnectArgs]{dbGetConnectArgs()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}}
 }
 \concept{DBIConnection generics}
 \concept{DBIConnector generics}

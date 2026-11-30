@@ -65,9 +65,10 @@ local({
       )
       collection_match <- regmatches(statement, collection_matches)[[1L]]
 
-      # Returns an empty character vector if there is no match
+      # Returns an empty character vector if there is no match.
+      # Keep the first match so the span name stays a string scalar.
       if (is.matrix(collection_match) && nrow(collection_match) >= 4L) {
-        collection <- collection_match[4L, , drop = TRUE]
+        collection <- collection_match[4L, 1L]
       }
     }
 
@@ -99,8 +100,7 @@ with_otel_record <- function(expr) {
 
 # DBI-specific helpers:
 
-# When this was called `get_dbname()`, it collided with `dittodb::get_dbname()`
-# for some weakly understood reason.
+# When this was called `get_dbname()`, it collided with `dittodb::get_dbname()` for some weakly understood reason.
 # The weird name makes collisions more unlikely.
 .dbi_get_db_name <- function(obj) {
   dbname <- attr(class(obj), "package")

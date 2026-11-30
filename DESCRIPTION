@@ -1,7 +1,7 @@
 Package: DBI
 Title: R Database Interface
-Version: 1.3.0
-Date: 2026-02-11
+Version: 1.4.0
+Date: 2026-11-30
 Authors@R: c(
     person("R Special Interest Group on Databases (R-SIG-DB)", role = "aut"),
     person("Hadley", "Wickham", role = "aut"),
@@ -10,31 +10,43 @@ Authors@R: c(
     person("R Consortium", role = "fnd")
   )
 Description: A database interface definition for communication between R
-    and relational database management systems.  All classes in this
-    package are virtual and need to be extended by the various R/DBMS
-    implementations.
+    and relational database management systems.  The base classes for
+    drivers, connections and results in this package are virtual and need
+    to be extended by the various R/DBMS implementations.
 License: LGPL (>= 2.1)
 URL: https://dbi.r-dbi.org, https://github.com/r-dbi/DBI
 BugReports: https://github.com/r-dbi/DBI/issues
 Depends: methods, R (>= 3.0.0)
-Suggests: arrow, blob, callr, covr, DBItest (>= 1.8.2), dbplyr,
+Suggests: arrow, blob, callr, covr, DBItest (>= 1.9.0), dbplyr,
         downlit, dplyr, glue, hms, knitr, magrittr, nanoarrow (>=
         0.3.0.1), otel, otelsdk, RMariaDB, rmarkdown, rprojroot,
         RSQLite (>= 1.1-2), testthat (>= 3.0.0), vctrs, xml2
-VignetteBuilder: knitr
+VignetteBuilder: knitr, rmarkdown
 Config/autostyle/scope: line_breaks
 Config/autostyle/strict: false
+Config/comment/gha/extra-packages: arrow ships no aarch64 Windows
+        binary and its configure script downloads the x86_64 libarrow,
+        which the aarch64 linker cannot use, so the source build fails
+        on the windows-11-arm entry of the matrix and took the whole
+        entry down with it. The parameter demotes that build failure to
+        a missing optional dependency, which is what the package is:
+        every test guards with skip_if_not_installed(), and the arrow
+        vignette sets knitr's error = TRUE outside pkgdown. Every other
+        runner installs the binary as before -- the parameter only
+        takes effect when a build actually fails. Drop it once arrow
+        builds on aarch64 Windows.
+Config/gha/extra-packages: arrow=?ignore-build-errors
 Config/Needs/check: r-dbi/DBItest
 Config/Needs/website: r-dbi/DBItest, r-dbi/dbitemplate, adbi,
         AzureKusto, bigrquery, DatabaseConnector, dittodb, duckdb,
         implyr, lazysf, odbc, pool, RAthena, IMSMWU/RClickhouse, RH2,
         RJDBC, RMariaDB, RMySQL, RPostgres, RPostgreSQL, RPresto,
         RSQLite, sergeant, sparklyr, withr
+Config/roxygen2/version: 8.1.1.9000
 Config/testthat/edition: 3
 Encoding: UTF-8
-RoxygenNote: 7.3.3.9000
 NeedsCompilation: no
-Packaged: 2026-02-24 17:22:33 UTC; kirill
+Packaged: 2026-11-29 20:50:03 UTC; runner
 Author: R Special Interest Group on Databases (R-SIG-DB) [aut],
   Hadley Wickham [aut],
   Kirill Müller [aut, cre] (ORCID:
@@ -42,4 +54,4 @@ Author: R Special Interest Group on Databases (R-SIG-DB) [aut],
   R Consortium [fnd]
 Maintainer: Kirill Müller <kirill@cynkra.com>
 Repository: CRAN
-Date/Publication: 2026-02-25 06:31:27 UTC
+Date/Publication: 2026-11-30 16:40:24 UTC

@@ -7,8 +7,7 @@
 dbUnquoteIdentifier(conn, x, ...)
 }
 \arguments{
-\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object,
-as returned by \code{\link[=dbConnect]{dbConnect()}}.}
+\item{conn}{A \link[=DBIConnection-class]{DBI::DBIConnection} object, as returned by \code{\link[=dbConnect]{dbConnect()}}.}
 
 \item{x}{An \link{SQL} or \link{Id} object.}
 
@@ -20,18 +19,16 @@ of the same length as the input.
 For an empty vector, this function returns a length-0 object.
 The names of the input argument are preserved in the output.
 If \code{x} is a value returned by \code{dbUnquoteIdentifier()},
-calling \code{dbUnquoteIdentifier(..., dbQuoteIdentifier(..., x))}
-returns \code{list(x)}.
-If \code{x} is an object of class \link[DBI:Id]{DBI::Id},
+calling \code{dbUnquoteIdentifier(..., dbQuoteIdentifier(..., x))} returns \code{list(x)}.
+If \code{x} is an object of class \link[DBI:Id]{Id},
 calling \code{dbUnquoteIdentifier(..., x)} returns \code{list(x)}.
-(For backends it may be most convenient to return \link[DBI:Id]{DBI::Id} objects
+(For backends it may be most convenient to return \link[DBI:Id]{Id} objects
 to achieve this behavior, but this is not required.)
 
 Plain character vectors can also be passed to \code{dbUnquoteIdentifier()}.
 }
 \description{
-Call this method to convert a \link{SQL} object created by \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}}
-back to a list of \link{Id} objects.
+Call this method to convert a \link{SQL} object created by \code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}} back to a list of \link{Id} objects.
 
 \Sexpr[results=rd,stage=render]{DBI:::methods_as_rd("dbUnquoteIdentifier")}
 }
@@ -47,22 +44,19 @@ as the \code{x} argument.
 \section{Specification}{
 
 
-For any character vector of length one, quoting (with \code{\link[DBI:dbQuoteIdentifier]{DBI::dbQuoteIdentifier()}})
+For any character vector of length one, quoting (with \code{\link[DBI:dbQuoteIdentifier]{dbQuoteIdentifier()}})
 then unquoting then quoting the first element is identical to just quoting.
-This is also true for strings that
-contain special characters such as a space,
+This is also true for strings that contain special characters such as a space,
 a dot,
 a comma,
 or quotes used to mark strings
 or identifiers,
 if the database supports this.
 
-Unquoting simple strings (consisting of only letters) wrapped with \code{\link[DBI:SQL]{DBI::SQL()}} and
-then quoting via \code{\link[DBI:dbQuoteIdentifier]{DBI::dbQuoteIdentifier()}} gives the same result as just
-quoting the string.
+Unquoting simple strings (consisting of only letters) wrapped with \code{\link[DBI:SQL]{SQL()}}
+and then quoting via \code{\link[DBI:dbQuoteIdentifier]{dbQuoteIdentifier()}} gives the same result as just quoting the string.
 Similarly, unquoting expressions of the form \code{SQL("schema.table")}
-and then quoting gives the same result as quoting the identifier
-constructed by \code{Id("schema", "table")}.
+and then quoting gives the same result as quoting the identifier constructed by \code{Id("schema", "table")}.
 
 }
 
@@ -90,34 +84,34 @@ dbQuoteIdentifier(
 )
 }
 \seealso{
-Other DBIConnection generics: 
+Other DBIConnection generics:
 \code{\link{DBIConnection-class}},
-\code{\link{dbAppendTable}()},
-\code{\link{dbAppendTableArrow}()},
-\code{\link{dbCreateTable}()},
-\code{\link{dbCreateTableArrow}()},
-\code{\link{dbDataType}()},
-\code{\link{dbDisconnect}()},
-\code{\link{dbExecute}()},
-\code{\link{dbExistsTable}()},
-\code{\link{dbGetException}()},
-\code{\link{dbGetInfo}()},
-\code{\link{dbGetQuery}()},
-\code{\link{dbGetQueryArrow}()},
-\code{\link{dbIsReadOnly}()},
-\code{\link{dbIsValid}()},
-\code{\link{dbListFields}()},
-\code{\link{dbListObjects}()},
-\code{\link{dbListResults}()},
-\code{\link{dbListTables}()},
-\code{\link{dbQuoteIdentifier}()},
-\code{\link{dbReadTable}()},
-\code{\link{dbReadTableArrow}()},
-\code{\link{dbRemoveTable}()},
-\code{\link{dbSendQuery}()},
-\code{\link{dbSendQueryArrow}()},
-\code{\link{dbSendStatement}()},
-\code{\link{dbWriteTable}()},
-\code{\link{dbWriteTableArrow}()}
+\code{\link[=dbAppendTable]{dbAppendTable()}},
+\code{\link[=dbAppendTableArrow]{dbAppendTableArrow()}},
+\code{\link[=dbCreateTable]{dbCreateTable()}},
+\code{\link[=dbCreateTableArrow]{dbCreateTableArrow()}},
+\code{\link[=dbDataType]{dbDataType()}},
+\code{\link[=dbDisconnect]{dbDisconnect()}},
+\code{\link[=dbExecute]{dbExecute()}},
+\code{\link[=dbExistsTable]{dbExistsTable()}},
+\code{\link[=dbGetException]{dbGetException()}},
+\code{\link[=dbGetInfo]{dbGetInfo()}},
+\code{\link[=dbGetQuery]{dbGetQuery()}},
+\code{\link[=dbGetQueryArrow]{dbGetQueryArrow()}},
+\code{\link[=dbIsReadOnly]{dbIsReadOnly()}},
+\code{\link[=dbIsValid]{dbIsValid()}},
+\code{\link[=dbListFields]{dbListFields()}},
+\code{\link[=dbListObjects]{dbListObjects()}},
+\code{\link[=dbListResults]{dbListResults()}},
+\code{\link[=dbListTables]{dbListTables()}},
+\code{\link[=dbQuoteIdentifier]{dbQuoteIdentifier()}},
+\code{\link[=dbReadTable]{dbReadTable()}},
+\code{\link[=dbReadTableArrow]{dbReadTableArrow()}},
+\code{\link[=dbRemoveTable]{dbRemoveTable()}},
+\code{\link[=dbSendQuery]{dbSendQuery()}},
+\code{\link[=dbSendQueryArrow]{dbSendQueryArrow()}},
+\code{\link[=dbSendStatement]{dbSendStatement()}},
+\code{\link[=dbWriteTable]{dbWriteTable()}},
+\code{\link[=dbWriteTableArrow]{dbWriteTableArrow()}}
 }
 \concept{DBIConnection generics}
